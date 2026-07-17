@@ -28,8 +28,8 @@ export const validateCreateEvent = [
   body('capacidad')
     .notEmpty()
     .withMessage('La capacidad es obligatoria')
-    .isInt({ min: 1 })
-    .withMessage('La capacidad debe ser un número entero mayor o igual a 1'),
+    .isInt({ min: 1, max: 5 })
+    .withMessage('La capacidad debe ser un número entero entre 1 y 5'),
 
   checkValidators,
 ];
@@ -56,8 +56,8 @@ export const validateUpdateEvent = [
 
   body('capacidad')
     .optional()
-    .isInt({ min: 1 })
-    .withMessage('La capacidad debe ser un número entero mayor o igual a 1'),
+    .isInt({ min: 1, max: 5 })
+    .withMessage('La capacidad debe ser un número entero entre 1 y 5'),
 
   checkValidators,
 ];

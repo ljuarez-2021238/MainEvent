@@ -18,9 +18,28 @@ const buildFilters = ({ nombre, fecha, lugar }) => {
   return filters;
 };
 
+const getCreatorId = (user) => {
+  const rawId = user?.id || user?.sub || user?.userId || user?._id || null;
+  return rawId == null ? null : String(rawId);
+};
+
+const ensureOwner = (event, user) => {
+  const creatorId = getCreatorId(user);
+  const eventCreatorId = event?.creadorId == null ? null : String(event.creadorId);
+
+  if (!event || !creatorId || eventCreatorId !== creatorId) {
+    const error = new Error('No tienes permiso para modificar este evento');
+    error.statusCode = 403;
+    throw error;
+  }
+};
+
 export const eventService = {
-  async create(eventData) {
-    const event = new Event(eventData);
+  async create(eventData, user) {
+    const creatorIdFromBody = eventData?.creadorId == null ? null : String(eventData.creadorId);
+    const creatorId = creatorIdFromBody || getCreatorId(user) || eventData?.userId || null;
+    const creatorName = eventData?.creadorNombre || eventData?.username || eventData?.userName || user?.nombre || user?.username || user?.name || '';
+    const event = new Event({ ...eventData, creadorId: creatorId, creadorNombre: creatorName });
     await event.save();
     return event;
   },
@@ -34,14 +53,29 @@ export const eventService = {
     return Event.findById(id);
   },
 
-  async updateById(id, updateData) {
-    return Event.findByIdAndUpdate(id, updateData, {
-      new: true,
-      runValidators: true,
-    });
+  async updateById(id, updateData, user) {
+    const event = await Event.findById(id);
+
+    if (!event) {
+      return null;
+    }
+
+    ensureOwner(event, user);
+
+    Object.assign(event, updateData);
+    await event.save();
+    return event;
   },
 
-  async deleteById(id) {
-    return Event.findByIdAndDelete(id);
+  async deleteById(id, user) {
+    const event = await Event.findById(id);
+
+    if (!event) {
+      return null;
+    }
+
+    ensureOwner(event, user);
+    await Event.findByIdAndDelete(id);
+    return event;
   },
 };

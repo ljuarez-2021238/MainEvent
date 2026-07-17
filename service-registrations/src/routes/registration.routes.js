@@ -6,6 +6,7 @@ import {
   getAvailableEvents,
   getFullEvents,
   getSummary,
+  getMyRegistrations,
   healthCheck,
 } from '../controllers/registration.controller.js';
 import { validateJWT } from '../middleware/auth.middleware.js';
@@ -29,5 +30,6 @@ router.get('/events/:eventoId/attendees', validateJWT, getAttendees);
 router.get('/events/available', validateJWT, getAvailableEvents);
 router.get('/events/full', validateJWT, getFullEvents);
 router.get('/summary', validateJWT, getSummary);
+router.get('/registrations/me', validateJWT, getMyRegistrations);
 
 export default router;

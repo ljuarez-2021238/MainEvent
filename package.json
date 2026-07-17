@@ -3,7 +3,9 @@
   "private": true,
   "packageManager": "pnpm@9.15.0",
   "workspaces": [
+    "service-auth",
     "service-events",
-    "service-registrations"
+    "service-registrations",
+    "service-admin"
   ]
 }

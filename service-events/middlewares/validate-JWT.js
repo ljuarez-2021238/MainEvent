@@ -34,9 +34,11 @@ export const validateJWT = (req, res, next) => {
     if (jwtConfig.audience) verifyOptions.audience = jwtConfig.audience;
 
     const decoded = jwt.verify(token, jwtConfig.secret, verifyOptions);
+    const userId = decoded.id || decoded.sub || decoded.userId || null;
 
     req.user = {
-      id: decoded.sub,
+      id: userId,
+      sub: userId,
       jti: decoded.jti,
       iat: decoded.iat,
       role: decoded.role || 'USER_ROLE',

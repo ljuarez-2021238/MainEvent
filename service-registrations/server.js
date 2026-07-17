@@ -1,5 +1,7 @@
-﻿import 'dotenv/config';
+﻿import dotenv from 'dotenv';
 import express from 'express';
+
+dotenv.config();
 import helmet from 'helmet';
 import cors from 'cors';
 import rateLimit from 'express-rate-limit';
@@ -12,7 +14,7 @@ app.disable('x-powered-by');
 app.set('trust proxy', 1);
 app.use(express.json({ limit: '100kb' }));
 
-const allowedOrigins = (process.env.ALLOWED_ORIGIN || 'http://localhost:3000')
+const allowedOrigins = (process.env.ALLOWED_ORIGIN || 'http://localhost:3000,http://localhost:5173,http://127.0.0.1:3000,http://127.0.0.1:5173')
   .split(',')
   .map((origin) => origin.trim())
   .filter(Boolean);

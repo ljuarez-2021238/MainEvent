@@ -32,6 +32,13 @@ export const obtenerEventosDelServicio = async (token) => {
 export const crearInscripcion = async (eventoId, usuarioId, token) => {
   const evento = await obtenerEventoDelServicio(eventoId, token);
 
+  const existente = await Inscripcion.findOne({ eventoId, usuarioId });
+  if (existente) {
+    const error = new Error('Ya estás inscrito en este evento');
+    error.statusCode = 409;
+    throw error;
+  }
+
   const inscripcionesActuales = await Inscripcion.countDocuments({ eventoId });
 
   if (inscripcionesActuales >= evento.capacidad) {
@@ -95,6 +102,26 @@ export const obtenerEventosDisponibles = async (token) => {
   }
 
   return { eventosDisponibles, total: eventosDisponibles.length };
+};
+
+export const obtenerMisInscripciones = async (usuarioId, token) => {
+  const eventos = await obtenerEventosDelServicio(token);
+  const inscripciones = await Inscripcion.find({ usuarioId }).lean();
+
+  const eventosInscritos = inscripciones
+    .map((inscripcion) => {
+      const evento = eventos.find((item) => item._id === inscripcion.eventoId || item._id?.toString() === inscripcion.eventoId?.toString());
+      if (!evento) {
+        return null;
+      }
+      return {
+        ...inscripcion,
+        evento,
+      };
+    })
+    .filter(Boolean);
+
+  return { eventosInscritos, total: eventosInscritos.length };
 };
 
 export const obtenerEventosLlenos = async (token) => {

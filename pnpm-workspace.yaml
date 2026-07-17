@@ -1,3 +1,5 @@
 packages:
+  - 'service-auth'
   - 'service-events'
   - 'service-registrations'
+  - 'service-admin'

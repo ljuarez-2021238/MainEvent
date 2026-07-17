@@ -61,6 +61,16 @@ export const getSummary = async (req, res, next) => {
   }
 };
 
+export const getMyRegistrations = async (req, res, next) => {
+  try {
+    const usuarioId = req.user.id || req.user.userId || req.user.sub;
+    const data = await registrationService.obtenerMisInscripciones(usuarioId, req.token);
+    return res.json({ success: true, data });
+  } catch (error) {
+    next(error);
+  }
+};
+
 export const healthCheck = (req, res) => {
   return res.json({ success: true, data: { status: 'ok' } });
 };
