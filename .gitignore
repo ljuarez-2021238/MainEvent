@@ -69,6 +69,16 @@ web_modules/
 .env
 .env.*
 !.env.example
+service-events/.env
+service-events/.env.*
+!service-events/.env.example
+service-registrations/.env
+service-registrations/.env.*
+!service-registrations/.env.example
+
+# service dependencies
+service-events/node_modules/
+service-registrations/node_modules/
 
 # parcel-bundler cache (https://parceljs.org/)
 .cache

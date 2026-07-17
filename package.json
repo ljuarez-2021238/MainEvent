@@ -1,0 +1,9 @@
+{
+  "name": "main-event-monorepo",
+  "private": true,
+  "packageManager": "pnpm@9.15.0",
+  "workspaces": [
+    "service-events",
+    "service-registrations"
+  ]
+}
