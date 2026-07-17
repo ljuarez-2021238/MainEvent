@@ -1,7 +1,9 @@
 import axios from 'axios';
 
+const eventsBaseURL = (process.env.EVENTS_SERVICE_URL || 'http://localhost:4002/EventService/v1').replace(/\/+$/, '');
+
 const eventsClient = axios.create({
-  baseURL: process.env.EVENTS_SERVICE_URL || 'http://localhost:4002',
+  baseURL: eventsBaseURL,
   timeout: 5000,
   headers: {
     'Content-Type': 'application/json',
