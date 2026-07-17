@@ -75,6 +75,30 @@ service-events/.env.*
 service-registrations/.env
 service-registrations/.env.*
 !service-registrations/.env.example
+service-auth/.env
+service-auth/.env.*
+!service-auth/.env.example
+service-admin/.env
+service-admin/.env.*
+!service-admin/.env.example
+
+# Sensitive local files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.sqlite
+*.sqlite3
+*.db
+*.bak
+*.swp
+*.swo
+
+# Local secrets and runtime artifacts
+secrets/
+private/
+*.local
 
 # service dependencies
 service-events/node_modules/

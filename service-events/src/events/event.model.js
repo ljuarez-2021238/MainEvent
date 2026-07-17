@@ -22,6 +22,17 @@ const eventSchema = new Schema(
       type: Number,
       required: [true, 'La capacidad es obligatoria'],
       min: [1, 'La capacidad debe ser mayor o igual a 1'],
+      max: [5, 'La capacidad no puede exceder 5'],
+    },
+    creadorId: {
+      type: String,
+      required: [true, 'El creador del evento es obligatorio'],
+      trim: true,
+    },
+    creadorNombre: {
+      type: String,
+      trim: true,
+      default: '',
     },
   },
   {

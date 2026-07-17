@@ -2,7 +2,7 @@ import { eventService } from './event.service.js';
 
 export const createEventController = async (req, res, next) => {
   try {
-    const event = await eventService.create(req.body);
+    const event = await eventService.create(req.body, req.user);
     res.status(201).json({
       success: true,
       message: 'Evento registrado exitosamente',
@@ -47,7 +47,7 @@ export const getEventByIdController = async (req, res, next) => {
 
 export const updateEventController = async (req, res, next) => {
   try {
-    const event = await eventService.updateById(req.params.id, req.body);
+    const event = await eventService.updateById(req.params.id, req.body, req.user);
 
     if (!event) {
       return res.status(404).json({
@@ -68,7 +68,7 @@ export const updateEventController = async (req, res, next) => {
 
 export const deleteEventController = async (req, res, next) => {
   try {
-    const event = await eventService.deleteById(req.params.id);
+    const event = await eventService.deleteById(req.params.id, req.user);
 
     if (!event) {
       return res.status(404).json({
